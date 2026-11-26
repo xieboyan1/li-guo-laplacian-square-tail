@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\pos}{s_+}
+\newcommand{\norm}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_{\mathrm F}}
+
+\title{A matching-polytope proof of the Li--Guo\\ Laplacian square-tail inequality}
+\author{Research note maintained by xieboyan1}
+\date{November 26, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the connected case of a conjecture of Li and Guo on the squared Laplacian eigenvalues above~\(2\). For maximum degree at least three the inequality holds for all finite simple graphs. At maximum degree two an explicit sum over odd cycle components determines exactly when it holds. The proof applies a square-energy estimate to a random matching. When an odd set blocks uniform matching marginals, a trace estimate on the induced subgraph pays for separating its edges. The same argument proves the signless-Laplacian inequality for maximum degree at least four. We also show that the five-cycle is the only connected exception to the companion eigenvalue-sum inequality.
+\end{abstract}
+
+\section{The Laplacian inequality}
+
+All graphs are finite and simple. Write \(\Delta=\Delta(G)\) for the maximum degree, let \(d_G(v)\) denote the degree of \(v\), and set \(W(G)=\sum_v d_G(v)(d_G(v)-1)\). The Laplacian is \(L_G=\operatorname{diag}(d_G)-A_G\), where \(A_G\) is the adjacency matrix. For a real symmetric matrix \(M\), write
+\[
+  \pos(M)=\sum_i (\lambda_i(M))_+^2,\qquad x_+=\max\{x,0\}.
+\]
+Eigenvalues are counted with multiplicity.
+
+\begin{theorem}\label{thm:ordinary}
+If \(\Delta\ge3\), then
+\begin{equation}\label{eq:main}
+  \pos(L_G-2I)\le (1-1/\Delta)W(G).
+\end{equation}
+When \(\Delta=2\), the left side minus the right side of \eqref{eq:main} is
+\begin{equation}\label{eq:cycles}
+  \sum_{\substack{\text{odd cycle components } C_n\\\text{of }G}}
+  (-1)^{(n-1)/2}\bigl(\sec(\pi/n)-1\bigr).
+\end{equation}
+At \(\Delta=1\) both sides are zero. Thus among connected graphs with an edge, exactly the cycles \(C_{4r+1}\), \(r\ge1\), violate \eqref{eq:main}.
+\end{theorem}
+
+Li and Guo proposed \eqref{eq:main} as Conjecture~1.1 and explicitly excluded the connected cycles \(C_{4r+1}\) \cite{liguo}. As \"Ozdemir observed, the literal wording also allows the disconnected counterexample \(C_5\sqcup K_1\) \cite{ozdemir}. Theorem~\ref{thm:ordinary} proves the connected version and gives the precise condition for disconnected graphs.
+
+\section{Random matchings and the odd-set obstruction}
+
+Orient each edge arbitrarily and let \(B\) be the vertex-by-edge incidence matrix, with entries \(+1\) and \(-1\) at its endpoints. Set \(H_G=B^\top B-2I\) in the edge coordinate space. The nonzero eigenvalues of \(B^\top B\) and \(BB^\top=L_G\) agree, so
+\begin{equation}\label{eq:edge}
+  \pos(H_G)=\pos(L_G-2I),\qquad \norm{H_G}^2=W(G).
+\end{equation}
+For the second identity, the diagonal of \(H_G\) is zero. A pair of distinct edges sharing an endpoint contributes two squared entries equal to \(1\), and disjoint edges contribute zero. Simplicity ensures that any pair has at most one common endpoint.
+
+\begin{lemma}\label{lem:matching}
+Suppose a random matching includes every edge of \(G\) with the same probability \(p>0\). For any real symmetric matrix \(H\) in the edge coordinate space with zero diagonal and with \(H_{ef}=0\) whenever \(e\) and \(f\) are disjoint,
+\[
+  \pos(H)\le(1-p)\norm{H}^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(R\) be the coordinate projection onto the sampled matching. Then \(\mathbb E R=pI\) and \(RHR=0\). Write \(H=P-N\) for its positive and negative parts, so \(P,N\succeq0\) and \(PN=0\). Put \(u=\norm P^2\), \(v=\norm N^2\), and \(a=\mathbb E\norm{RPR}^2\). The equality \(RPR=RNR\) gives \(\mathbb E\norm{RNR}^2=a\). Cyclicity of the trace and \(R^2=R\) give \(\norm{RPR}^2=\norm{P^{1/2}RP^{1/2}}^2\). Jensen's inequality gives \(a\ge p^2u\).
+
+The matrices \(RP(I-R)\) and \(RN(I-R)\) have expected inner product \(-a\), since
+\[
+  \ip{RP(I-R)}{RN(I-R)}
+   =\tr\bigl(RP(I-R)NR\bigr)
+   =-\tr(RPRNR)=-\norm{RPR}^2.
+\]
+Their expected squared norms are \(pu-a\) and \(pv-a\), since the two column blocks of \(RP\), and likewise of \(RN\), are orthogonal in the Frobenius inner product. Cauchy--Schwarz yields \(a^2\le(pu-a)(pv-a)\), or \(a(u+v)\le puv\). If \(u>0\), combining the two bounds on \(a\) gives \(p(u+v)\le v\). This is the claimed inequality, and it also holds when \(u=0\).
+\end{proof}
+
+The estimate is a signed-matrix version of the square-energy bound associated with fractional coloring \cite{guospiro}. Its random-matching formulation gives a direct connection with Edmonds's matching polytope \cite{edmonds}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ordinary} for \(\Delta\ge3\)]
+Fix an integer \(d\ge3\). We prove the bound with coefficient \(1-1/d\) for every graph of maximum degree at most \(d\), by induction on its number of edges. The edgeless graph satisfies the bound.
+
+If every odd set \(S\) of at least three vertices satisfies \(2|E(G[S])|\le d(|S|-1)\), the vector assigning \(1/d\) to each edge satisfies all matching-polytope inequalities, including the degree inequalities. Edmonds's theorem expresses it as a convex combination of matching indicators. Lemma~\ref{lem:matching} and \eqref{eq:edge} give the result.
+
+Otherwise choose an odd set \(S\) violating the displayed condition, write \(K=G[S]\), and let \(J=G-E(K)\) keep every other edge. Let \(s=|S|\), \(a_v=d-d_K(v)\) for \(v\in S\), and \(h=\sum_{v\in S}a_v=ds-2|E(K)|\). Simplicity implies \(s\ge d+1\). Since \(h<d\) and \(h\equiv d\pmod2\), we have \(0\le h\le d-2\). At most \(h\) edges join \(S\) to its complement, because \(d_J(v)\le a_v\) for all \(v\in S\).
+
+Group the edge coordinates in the order \(E(K),E(J)\) and write \(H_0=H_K\oplus H_J\). With inherited orientations, the two diagonal blocks of \(H_G\) equal those of \(H_0\), and
+\begin{equation}\label{eq:cost}
+  D:=\norm{H_G-H_0}^2=W(G)-W(K)-W(J)
+    =2\sum_{v\in S} d_K(v)d_J(v)\le 2(d-1)h.
+\end{equation}
+The squared Frobenius distance from a symmetric matrix to the negative semidefinite cone equals its positive square energy. This follows by diagonalizing the matrix and minimizing against nonpositive diagonal entries, with off-diagonal entries contributing nonnegative squares. Taking the nonpositive spectral part of \(H_0\) as a candidate for \(H_G\), and using the disjoint block supports, gives
+\begin{equation}\label{eq:glue}
+  \pos(H_G)\le\pos(H_K)+\pos(H_J)+D.
+\end{equation}
+Since \(K\) has at least one edge, induction bounds \(\pos(H_J)\). Equations \eqref{eq:cost} and \eqref{eq:glue} reduce the proof to
+\[
+  (1-1/d)W(K)-\pos(L_K-2I)\ \ge\ D/d.
+\]
+On the vertex space of \(K\), expanding the trace gives
+\begin{equation}\label{eq:trace}
+  (1-1/d)W(K)-\tr((L_K-2I)^2)
+   =(d-3)s-\frac1d\sum_{v\in S}(a_v^2+a_v).
+\end{equation}
+Indeed, \(\tr((L_K-2I)^2)=\sum_v((d_K(v)-2)^2+d_K(v))\), and substituting \(d_K(v)=d-a_v\) gives \eqref{eq:trace}.
+
+For \(d=3\), we have \(h\le1\) and \(\sum_v(a_v^2+a_v)\le h(h+1)\le2\). The zero Laplacian eigenvalue contributes \(4\) to the trace in \eqref{eq:trace} and zero to the positive square energy. The required slack is therefore at least \(4-2/3\), while \(D/d\le4/3\).
+
+For \(d\ge4\), the right side of \eqref{eq:trace} minus \(D/d\) is at least
+\[
+  (d-3)(d+1)-\frac{3(d-1)(d-2)}{d}
+  =(d-2)(d-3)-\frac6d>0.
+\]
+Here we used \(\sum_v(a_v^2+a_v)\le h(h+1)\) and \eqref{eq:cost}. This completes the induction. Take \(d=\Delta(G)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ordinary} for \(\Delta\le2\)]
+At maximum degree one the only components with an edge are single edges, whose Laplacian eigenvalues are \(0,2\). At maximum degree two the components are paths, cycles and isolated vertices. For paths and even cycles, conjugate the edge matrix by the diagonal matrix of signs given by its support graph's bipartition. This sends \(H\) to \(-H\), so the positive square energy is \(W/2\). Isolated vertices contribute zero.
+
+For an odd cycle \(C_n\), let \(\theta=\pi/n\) and \(m=\lfloor(n+1)/4\rfloor\). Its Laplacian eigenvalues are \(2-2\cos(2j\theta)\) for \(0\le j<n\), so the positive shifted eigenvalues are \(2\cos((2j-1)\theta)\), \(1\le j\le m\), each twice. Summing the cosines gives
+\[
+  8\sum_{j=1}^m\cos^2((2j-1)\theta)
+    =4m+\frac{2\sin(4m\theta)}{\sin(2\theta)}.
+\]
+Subtracting \(W(C_n)/2=n\) yields \((-1)^{(n-1)/2}(\sec\theta-1)\). Add the differences over the components to obtain \eqref{eq:cycles}.
+\end{proof}
+
+\section{The signless and eigenvalue-sum inequalities}
+
+\begin{corollary}\label{cor:signless}
+If \(Q_G=\operatorname{diag}(d_G)+A_G\) and \(\Delta(G)\ge4\), then
+\[
+  \pos(Q_G-2I)\le(1-1/\Delta(G))W(G).
+\]
+\end{corollary}
+
+\begin{proof}
+Use the unsigned incidence matrix in \eqref{eq:edge}, so \(BB^\top=Q_G\). The random-matching and block estimates have identical proofs, and the trace expansion in \eqref{eq:trace} is unchanged because the off-diagonal entries enter through their squares. The induction for \(d\ge4\) uses only this trace bound on \(K\).
+\end{proof}
+
+This establishes the maximum-degree-at-least-four range of Conjecture~2.22 in \cite{liguo}. Its unrestricted statement already fails for the triangle, whose signless spectrum is \(4,1,1\), giving \(4>3\). The maximum-degree-three range is outside Corollary~\ref{cor:signless}.
+
+\begin{corollary}\label{cor:sum}
+Let \(\mu_1\ge\cdots\ge\mu_n\) be the Laplacian eigenvalues of a connected graph with an edge. Then the inequalities
+\begin{equation}\label{eq:sum}
+  \sum_{i=1}^k(\mu_i-2)\le\sqrt{k(1-1/\Delta)W(G)}
+  \qquad (1\le k\le n)
+\end{equation}
+hold for every such graph except \(C_5\).
+\end{corollary}
+
+\begin{proof}
+Whenever \eqref{eq:main} holds, \eqref{eq:sum} follows from Cauchy--Schwarz applied to the positive parts. For \(C_5\) and \(k=2\), the left side is \(1+\sqrt5>\sqrt{10}\), as in \cite{ozdemir}. It remains to consider \(n=4r+1\ge9\). Here the desired right side is \(\sqrt{kn}\). Write \(x_i=\mu_i-2\). It suffices to check \(k\le2r\), since the remaining \(x_i\) are nonpositive. For \(k\le n/4\), the bound follows from \(x_i\le2\).
+
+For \(k>n/4\), we have \(r+1\le k\le2r\). The first two values are \(2\cos(\pi/n)\), and the last is at most \(2\cos(r\pi/n)\). Set \(c=\cos(\pi/9)\). Since \(r/n\ge2/9\), the difference between the largest and smallest of these \(k\) entries is at least \(2(c-\cos(2\pi/9))\). For two equal largest entries and one smallest entry, the sum of squared deviations from any common center is at least two-thirds of the square of this difference. Thus
+\[
+  \sum_{i=1}^k(x_i-\overline{x})^2
+  \ge \frac23[2(c-\cos(2\pi/9))]^2
+  =\frac43(1-c)>\sec(\pi/n)-1.
+\]
+For the equality, use \((1-c)(2c+1)^2=1/2\), which follows from \(\cos(3\pi/9)=1/2\). The strict inequality uses \(c>3/4\) and \(\sec(\pi/n)-1\le(1-c)/c\). By \eqref{eq:cycles}, \(\sum_{i=1}^k x_i^2\le n+\sec(\pi/n)-1\). Subtracting the sum of squared deviations gives \((\sum_{i=1}^k x_i)^2/k\le n\).
+\end{proof}
+
+\paragraph{Status and provenance.}
+This is a public research draft. The proof is presented in ordinary mathematical notation. Lean verification and external peer review have not been completed, and priority has not been established. OpenAI Codex assisted with the literature search, developed the argument in response to the repository maintainer's research prompt, and prepared this draft.
+
+\begin{thebibliography}{9}
+\bibitem{edmonds}
+J. Edmonds, Maximum matching and a polyhedron with \(0,1\)-vertices,
+\emph{J. Res. Natl. Bur. Standards Sect. B} \textbf{69B} (1965), 125--130.
+\href{https://doi.org/10.6028/JRES.069B.013}{doi:10.6028/JRES.069B.013}.
+
+\bibitem{guospiro}
+K. Guo and S. Spiro, New eigenvalue bound for the fractional chromatic number,
+\emph{J. Graph Theory} \textbf{106}, 167--181.
+\href{https://doi.org/10.1002/jgt.23071}{doi:10.1002/jgt.23071}.
+
+\bibitem{liguo}
+W.-J. Li and J.-M. Guo, A new conjecture on Laplacian eigenvalues and degree sequence of a graph,
+\emph{Filomat} \textbf{39} (2025), 4551--4564.
+\href{https://doi.org/10.2298/FIL2513551L}{doi:10.2298/FIL2513551L}.
+
+\bibitem{ozdemir}
+K. \"Ozdemir, Remarks on two conjectures of Li and Guo on Laplacian eigenvalues and degree sequences, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.23669770}{doi:10.5281/zenodo.23669770}.
+See also the author's \href{https://keremozdemir.de/discoveries/}{summary of the corrections}.
+\end{thebibliography}
+\end{document}
